@@ -1,4 +1,4 @@
-// Content transcribed from the five supplied service PDFs. Document labels are structure only.
+// Content transcribed from the supplied service PDFs. Document labels are structure only.
 export type ServiceDetailItem = {
   title: string;
   description: string;
@@ -26,6 +26,7 @@ export type ServiceDetails = {
     title: string;
     paragraphs: readonly string[];
     ctaLabel: string;
+    afterCta?: string;
   };
 };
 
@@ -767,6 +768,143 @@ const serviceDetails: Readonly<Partial<Record<string, ServiceDetails>>> = {
         "Let's create a website that looks like your brand, works for your audience and moves your business forward."
       ],
       "ctaLabel": "LET'S BUILD SOMETHING BRIGHT"
+    }
+  },
+  "06": {
+    "hero": {
+      "eyebrow": "STORIES MADE TO BE SEEN",
+      "title": "SOME IDEAS NEED MORE THAN WORDS.",
+      "paragraphs": [
+        "A powerful story can make people feel something, understand something, or see a brand differently.",
+        "Video gives brands the opportunity to bring ideas to life through movement, sound, visuals, and storytelling. From brand films and advertising films to social media videos and promotional content, we create visual communication that gives people a reason to watch.",
+        "At Bright Communications, we bring creative thinking and production together to turn your message into moving pictures with meaning."
+      ],
+      "ctaLabel": "LET'S CREATE SOMETHING THAT MOVES ↗"
+    },
+    "sections": [
+      {
+        "eyebrow": "MORE THAN JUST MOVING IMAGES",
+        "title": "DON'T JUST TELL A STORY. LET PEOPLE EXPERIENCE IT.",
+        "paragraphs": [
+          "Video can introduce a brand, explain a product, capture an emotion, demonstrate an idea, or bring a campaign to life.",
+          "But good video content needs more than a camera and a subject. It needs a clear objective, a strong concept, thoughtful storytelling, and the right execution.",
+          "We begin with the message and the audience. Then we find the best way to tell the story visually.",
+          "Because the best videos aren't just watched. They're remembered."
+        ],
+        "layout": "prose"
+      },
+      {
+        "eyebrow": "FROM CONCEPT TO SCREEN",
+        "title": "EVERY FRAME SHOULD HAVE A REASON.",
+        "paragraphs": [],
+        "layout": "cards",
+        "items": [
+          {
+            "title": "BRAND FILMS",
+            "description": "Give people a closer look at what your brand stands for. We develop brand films that communicate your story, personality, values, and purpose through engaging visual storytelling."
+          },
+          {
+            "title": "ADVERTISING & COMMERCIAL FILMS",
+            "description": "Bring campaign ideas to life through advertising films designed around a clear message and creative concept. We shape the storytelling and production direction to suit the brand and the campaign objective."
+          },
+          {
+            "title": "PRODUCT & SERVICE VIDEOS",
+            "description": "Show people what makes your offering worth considering. We create product and service videos that explain features, communicate benefits, and help audiences understand what you bring to the table."
+          },
+          {
+            "title": "PROMOTIONAL VIDEOS",
+            "description": "Whether you're announcing a launch, introducing an offer, or building interest around an initiative, we create promotional videos that give your message a visual presence."
+          },
+          {
+            "title": "SOCIAL MEDIA VIDEOS & REELS",
+            "description": "Create content that feels natural to the platforms your audience uses. We develop short-form video ideas and content suited to social media formats and audience behaviour."
+          },
+          {
+            "title": "CORPORATE & INSTITUTIONAL VIDEOS",
+            "description": "Communicate your organisation's work, people, capabilities, and achievements through structured visual storytelling that informs and builds understanding."
+          },
+          {
+            "title": "EVENT & EXPERIENCE VIDEOS",
+            "description": "Capture the energy, people, and important moments of events and brand experiences through suitable event video coverage and highlight content."
+          },
+          {
+            "title": "VIDEO EDITING & POST-PRODUCTION",
+            "description": "The story doesn't end when filming stops. We bring footage together through editing, colour treatment, sound, graphics, titles, and other post-production elements according to the project's requirements."
+          }
+        ]
+      },
+      {
+        "eyebrow": "FROM IDEA TO FINAL FRAME",
+        "title": "GOOD FILMS ARE MADE BEFORE THE CAMERA ROLLS.",
+        "paragraphs": [],
+        "layout": "steps",
+        "items": [
+          {
+            "title": "THE BRIEF",
+            "description": "We understand what the video needs to communicate, who it is for, where it will appear, and what it should achieve."
+          },
+          {
+            "title": "THE CONCEPT",
+            "description": "We develop the central idea, creative direction, and storytelling approach that bring the brief to life."
+          },
+          {
+            "title": "PRE-PRODUCTION",
+            "description": "We prepare the production plan, including the script, storyboard where required, locations, talent, schedule, and other necessary arrangements."
+          },
+          {
+            "title": "PRODUCTION",
+            "description": "We bring the plan to life through filming and visual content creation, with the production approach suited to the project's scale and requirements."
+          },
+          {
+            "title": "POST-PRODUCTION",
+            "description": "We shape the final story through editing, sound, colour, graphics, and other agreed finishing elements."
+          },
+          {
+            "title": "DELIVERY",
+            "description": "We prepare the approved final video in the required formats and specifications for its intended platforms and use."
+          }
+        ]
+      },
+      {
+        "eyebrow": "ONE STORY. MANY WAYS TO SEE IT.",
+        "title": "MAKE YOUR CONTENT GO WHERE YOUR AUDIENCE GOES.",
+        "paragraphs": [
+          "Different platforms call for different ways of telling a story. A brand film may need room to build an emotional connection, while a social media video needs to communicate quickly and capture attention.",
+          "We consider the intended platform, format, audience, and campaign objective while planning the content.",
+          "Depending on the brief, video assets can be developed for:"
+        ],
+        "layout": "benefits",
+        "bullets": [
+          "Websites and landing pages.",
+          "Social media feeds and reels.",
+          "YouTube and digital video platforms.",
+          "Digital advertising campaigns.",
+          "Presentations and corporate communication.",
+          "Events, launches, and brand experiences.",
+          "Television and other advertising formats, where applicable."
+        ],
+        "outro": "The idea should remain recognisable, even when the format changes."
+      },
+      {
+        "eyebrow": "THE BRIGHT PRODUCTION APPROACH",
+        "title": "CREATIVE THINKING BEHIND EVERY FRAME.",
+        "paragraphs": [
+          "We believe strong video begins with a strong idea.",
+          "Our approach connects the campaign objective, the audience, the story, and the visual execution. This helps ensure that the final film isn't just visually engaging, but also relevant to the brand and the message it needs to communicate.",
+          "We pay attention to the details, but never lose sight of the bigger picture.",
+          "And when a story calls for a fresh approach to production, we explore creative possibilities that help bring the idea to life."
+        ],
+        "layout": "prose"
+      }
+    ],
+    "closing": {
+      "title": "HAVE A STORY THAT DESERVES TO BE SEEN?",
+      "paragraphs": [
+        "Let's turn your idea into a film, a campaign, or a piece of content that gives people something to remember.",
+        "LET'S BUILD SOMETHING BRIGHT."
+      ],
+      "ctaLabel": "START YOUR VIDEO PROJECT ↗",
+      "afterCta": "Bring us the idea. We'll help bring it to life."
     }
   }
 };

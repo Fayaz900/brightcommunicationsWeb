@@ -67,6 +67,7 @@ export function ServiceClosingCta({ closing }: Pick<ServiceDetailsContent, "clos
           {closing.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <Link className="btn-outline service-detail-cta" href="/contact">{closing.ctaLabel}</Link>
+        {closing.afterCta ? <p className="service-detail-closing__copy">{closing.afterCta}</p> : null}
       </div>
     </section>
   );

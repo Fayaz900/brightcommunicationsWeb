@@ -4424,7 +4424,8 @@ body.animations-ready .reveal-heading {
 }
 
 .service-detail-hero__copy p + p,
-.service-detail-section__intro p + p {
+.service-detail-section__intro p + p,
+.service-detail-closing__copy p + p {
   margin-top: 18px;
 }
 
