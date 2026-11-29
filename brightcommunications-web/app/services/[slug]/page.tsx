@@ -15,6 +15,8 @@ import { PageSeo } from "@/components/PageSeo";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { creativeWorkSchema, serviceSchema } from "@/lib/schema";
 import { getServiceClientSlug } from "@/lib/service-clients";
+import { getServiceDetails } from "@/lib/service-details";
+import { ServiceClosingCta, ServiceDetailSections } from "@/components/ServiceDetails";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +51,7 @@ export default async function ServiceProjectPage({ params }: { params: Promise<{
   const videoEmbedUrl = project?.youtubeUrl ? getYouTubeEmbedUrl(project.youtubeUrl) : null;
   const firstProjectImage = clients.flatMap((client) => client.galleryImages)[0];
   const heroImage = project?.backgroundImage || project?.serviceImage || firstProjectImage || null;
+  const details = getServiceDetails(project?.serviceNum ?? service?.num);
 
   return (
     <>
@@ -63,10 +66,20 @@ export default async function ServiceProjectPage({ params }: { params: Promise<{
             <Link className="work-detail-back" href="/#services">
               Back to services
             </Link>
-            <p className="section-eyebrow">Service Overview</p>
-            <h1 className="heading-display heading-xl">{title}</h1>
+            <p className="section-eyebrow">{details?.hero.eyebrow ?? "Service Overview"}</p>
+            <h1 className="heading-display heading-xl">{details?.hero.title ?? title}</h1>
+            {details ? (
+              <>
+                <div className="service-detail-hero__copy">
+                  {details.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+                <Link className="btn-outline service-detail-cta" href="/contact">{details.hero.ctaLabel}</Link>
+              </>
+            ) : null}
           </div>
         </section>
+
+        {details ? <ServiceDetailSections sections={details.sections} /> : null}
 
         <section className="work-detail-overview">
           <div className="container service-project-brief">
@@ -112,6 +125,7 @@ export default async function ServiceProjectPage({ params }: { params: Promise<{
             </div>
           </section>
         ) : null}
+        {details ? <ServiceClosingCta closing={details.closing} /> : null}
       </main>
       <SiteFooter settings={settings} />
     </>
