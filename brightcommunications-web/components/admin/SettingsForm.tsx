@@ -130,12 +130,12 @@ export function SettingsForm({ initialSettings }: { initialSettings: SiteSetting
           Social Media Links
         </h2>
         <p style={{ fontSize: "13px", color: "#71717a", margin: "0 0 16px" }}>
-          Configure the destination URLs for the circular social buttons (in, ig, fb) in the footer.
+          Configure the destination URLs for the circular social buttons (LinkedIn, Instagram, Facebook, YouTube) in the footer.
         </p>
 
         <div style={{ display: "grid", gap: "16px" }}>
           <div className="admin-field">
-            <label htmlFor="linkedinUrl">LinkedIn URL (in)</label>
+            <label htmlFor="linkedinUrl">LinkedIn URL</label>
             <input
               id="linkedinUrl"
               name="linkedinUrl"
@@ -145,12 +145,12 @@ export function SettingsForm({ initialSettings }: { initialSettings: SiteSetting
               disabled={isPending}
             />
             <p className="admin-field__hint">
-              Links the &quot;in&quot; button in the footer to your LinkedIn page.
+              Links the LinkedIn button in the footer to your LinkedIn page.
             </p>
           </div>
 
           <div className="admin-field">
-            <label htmlFor="instagramUrl">Instagram URL (ig)</label>
+            <label htmlFor="instagramUrl">Instagram URL</label>
             <input
               id="instagramUrl"
               name="instagramUrl"
@@ -160,12 +160,12 @@ export function SettingsForm({ initialSettings }: { initialSettings: SiteSetting
               disabled={isPending}
             />
             <p className="admin-field__hint">
-              Links the &quot;ig&quot; button in the footer to your Instagram profile.
+              Links the Instagram button in the footer to your Instagram profile.
             </p>
           </div>
 
           <div className="admin-field">
-            <label htmlFor="facebookUrl">Facebook URL (fb)</label>
+            <label htmlFor="facebookUrl">Facebook URL</label>
             <input
               id="facebookUrl"
               name="facebookUrl"
@@ -175,7 +175,22 @@ export function SettingsForm({ initialSettings }: { initialSettings: SiteSetting
               disabled={isPending}
             />
             <p className="admin-field__hint">
-              Links the &quot;fb&quot; button in the footer to your Facebook page.
+              Links the Facebook button in the footer to your Facebook page.
+            </p>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="youtubeUrl">YouTube URL</label>
+            <input
+              id="youtubeUrl"
+              name="youtubeUrl"
+              type="url"
+              defaultValue={initialSettings.youtubeUrl}
+              placeholder="https://www.youtube.com/@..."
+              disabled={isPending}
+            />
+            <p className="admin-field__hint">
+              Links the YouTube button in the footer to your YouTube channel.
             </p>
           </div>
         </div>

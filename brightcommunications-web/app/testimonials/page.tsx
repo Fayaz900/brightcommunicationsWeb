@@ -77,7 +77,7 @@ export default async function TestimonialsPage() {
         </section>
 
         {/* Video Testimonials Showcase (if active) */}
-        {testimonials.length > 0 && (
+        {settings.showTestimonials && testimonials.length > 0 && (
           <section className="section section--gray" id="video-testimonials">
             <div className="container">
               <div style={{ maxWidth: 720, marginBottom: 40 }}>

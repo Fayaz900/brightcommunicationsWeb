@@ -2731,9 +2731,23 @@ body.is-loading .hero__filmstrip-wrap {
 
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 32px;
   padding: 40px 0;
+}
+
+@media (min-width: 600px) {
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 40px;
+  }
+}
+
+@media (min-width: 960px) {
+  .footer-columns {
+    grid-template-columns: minmax(220px, 1.25fr) minmax(130px, 0.75fr) minmax(220px, 1.25fr) minmax(180px, 1fr);
+    gap: 40px;
+  }
 }
 
 .footer-about {
@@ -2807,6 +2821,11 @@ body.is-loading .hero__filmstrip-wrap {
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   transition: all var(--transition);
+}
+
+.social-icon svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .social-icon:hover {

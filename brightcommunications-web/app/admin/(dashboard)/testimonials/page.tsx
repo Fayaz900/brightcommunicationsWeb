@@ -3,21 +3,31 @@ import { Suspense } from "react";
 
 import { AdminDeleteButton } from "@/components/admin/AdminDeleteButton";
 import { AdminFlash } from "@/components/admin/AdminFlash";
+import { TestimonialsSectionToggle } from "@/components/admin/TestimonialsSectionToggle";
 import { deleteTestimonial } from "@/lib/actions/testimonials";
+import { getSiteSettings } from "@/lib/site-settings";
 import { getAllTestimonials } from "@/lib/testimonials";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminTestimonialsPage() {
-  const testimonials = await getAllTestimonials();
+  const [testimonials, settings] = await Promise.all([
+    getAllTestimonials(),
+    getSiteSettings(),
+  ]);
 
   return (
     <div className="admin-card">
       <Suspense fallback={null}>
         <AdminFlash />
       </Suspense>
-      <div className="admin-actions" style={{ marginBottom: 24 }}>
-        <Link className="admin-btn admin-btn--primary" href="/admin/testimonials/new">
-          New testimonial
-        </Link>
+      <div className="admin-toolbar">
+        <div className="admin-actions">
+          <Link className="admin-btn admin-btn--primary" href="/admin/testimonials/new">
+            New testimonial
+          </Link>
+        </div>
+        <TestimonialsSectionToggle initialVisible={settings.showTestimonials} />
       </div>
       <table className="admin-table">
         <thead>

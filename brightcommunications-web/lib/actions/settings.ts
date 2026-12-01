@@ -25,6 +25,7 @@ export async function updateSiteSettings(
     const linkedinUrl = (formData.get("linkedinUrl") as string | null)?.trim() ?? "";
     const instagramUrl = (formData.get("instagramUrl") as string | null)?.trim() ?? "";
     const facebookUrl = (formData.get("facebookUrl") as string | null)?.trim() ?? "";
+    const youtubeUrl = (formData.get("youtubeUrl") as string | null)?.trim() ?? "";
 
     const fieldErrors: Record<string, string> = {};
 
@@ -50,6 +51,7 @@ export async function updateSiteSettings(
         linkedinUrl,
         instagramUrl,
         facebookUrl,
+        youtubeUrl,
       },
       create: {
         id: "default",
@@ -60,6 +62,7 @@ export async function updateSiteSettings(
         linkedinUrl,
         instagramUrl,
         facebookUrl,
+        youtubeUrl,
       },
     });
 

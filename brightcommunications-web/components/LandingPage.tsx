@@ -431,20 +431,22 @@ export function LandingPage({
       </section> */}
 
       {/* Client Testimonials */}
-      <section className="section section--gray" id="testimonials">
-        <div className="container">
-          <div className="testimonials-layout testimonials-layout--stacked">
-            <div className="testimonials-layout__header testimonials-heading">
-              <p className="section-eyebrow fade-up">Client Testimonials</p>
-              <h2 className="heading-display heading-lg reveal-heading">
-                What Our <HighlightWord>Clients</HighlightWord> Say
-              </h2>
-            </div>
+      {settings?.showTestimonials !== false && (
+        <section className="section section--gray" id="testimonials">
+          <div className="container">
+            <div className="testimonials-layout testimonials-layout--stacked">
+              <div className="testimonials-layout__header testimonials-heading">
+                <p className="section-eyebrow fade-up">Client Testimonials</p>
+                <h2 className="heading-display heading-lg reveal-heading">
+                  What Our <HighlightWord>Clients</HighlightWord> Say
+                </h2>
+              </div>
 
-            <TestimonialVideoSlider testimonials={testimonials} />
+              <TestimonialVideoSlider testimonials={testimonials} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <BlogSection posts={latestPosts} />
 
@@ -488,7 +490,13 @@ export function LandingPage({
         </div>
       </section>
 
-      <SiteFooter settings={settings} />
+      <SiteFooter
+        settings={settings}
+        serviceLinks={serviceRows.map((service) => ({
+          name: service.name,
+          href: service.href,
+        }))}
+      />
 
       <IndustryGalleryModal
         industryName={selectedIndustryName}

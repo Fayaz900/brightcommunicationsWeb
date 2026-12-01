@@ -10,6 +10,8 @@ export interface SiteSettingsData {
   linkedinUrl: string;
   instagramUrl: string;
   facebookUrl: string;
+  youtubeUrl: string;
+  showTestimonials: boolean;
 }
 
 export const defaultSiteSettings: SiteSettingsData = {
@@ -21,6 +23,8 @@ export const defaultSiteSettings: SiteSettingsData = {
   linkedinUrl: "",
   instagramUrl: "",
   facebookUrl: "",
+  youtubeUrl: "",
+  showTestimonials: true,
 };
 
 export async function getSiteSettings(): Promise<SiteSettingsData> {
@@ -42,6 +46,8 @@ export async function getSiteSettings(): Promise<SiteSettingsData> {
       linkedinUrl: settings.linkedinUrl || "",
       instagramUrl: settings.instagramUrl || "",
       facebookUrl: settings.facebookUrl || "",
+      youtubeUrl: settings.youtubeUrl || "",
+      showTestimonials: settings.showTestimonials ?? true,
     };
   } catch (error) {
     // This lookup is optional on the public site. Next.js shows console.error

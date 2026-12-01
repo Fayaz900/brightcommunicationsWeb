@@ -248,7 +248,13 @@ export default async function ServicesPage() {
         </section>
       </main>
 
-      <SiteFooter settings={settings} />
+      <SiteFooter
+        settings={settings}
+        serviceLinks={serviceRows.map((service) => ({
+          name: service.name,
+          href: service.href,
+        }))}
+      />
     </>
   );
 }

@@ -64,8 +64,10 @@ model SiteSettings {
   location     String   @default("Kochi, Kerala")
   linkedinUrl  String   @default("")
   instagramUrl String   @default("")
-  facebookUrl  String   @default("")
-  updatedAt    DateTime @updatedAt
+  facebookUrl      String   @default("")
+  youtubeUrl       String   @default("")
+  showTestimonials Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
 }
 
 model ServiceProject {

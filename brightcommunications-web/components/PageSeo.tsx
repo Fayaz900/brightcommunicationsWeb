@@ -13,7 +13,7 @@ export function PageSeo({ path, settings, title, description, schema = [] }: {
   const organizationId = absoluteUrl("/#organization");
   const websiteId = absoluteUrl("/#website");
   const phone = /^\+?[\d\s().-]{7,}$/.test(settings.phone) ? settings.phone : undefined;
-  const sameAs = [settings.linkedinUrl, settings.instagramUrl, settings.facebookUrl].filter((link) => /^https?:\/\//.test(link));
+  const sameAs = [settings.linkedinUrl, settings.instagramUrl, settings.facebookUrl, settings.youtubeUrl].filter((link) => /^https?:\/\//.test(link));
   const parts = path.split("/").filter(Boolean);
   const breadcrumbs = [
     { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },

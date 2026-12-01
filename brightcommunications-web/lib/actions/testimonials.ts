@@ -69,6 +69,33 @@ export async function deleteTestimonial(id: string) {
   await requireAdmin();
   await prisma.testimonial.delete({ where: { id } });
   revalidatePath("/");
+  revalidatePath("/testimonials");
   revalidatePath("/admin/testimonials");
   redirect("/admin/testimonials?status=deleted");
+}
+
+export async function toggleTestimonialsSection(showTestimonials: boolean): Promise<{
+  success: boolean;
+  showTestimonials: boolean;
+  error?: string;
+}> {
+  try {
+    await requireAdmin();
+    const updated = await prisma.siteSettings.upsert({
+      where: { id: "default" },
+      update: { showTestimonials },
+      create: { id: "default", showTestimonials },
+    });
+    revalidatePath("/");
+    revalidatePath("/testimonials");
+    revalidatePath("/admin/testimonials");
+    revalidatePath("/admin/settings");
+    return { success: true, showTestimonials: updated.showTestimonials };
+  } catch (error) {
+    return {
+      success: false,
+      showTestimonials: !showTestimonials,
+      error: error instanceof Error ? error.message : "Failed to update testimonial section visibility.",
+    };
+  }
 }
