@@ -74,24 +74,19 @@ export function SiteFooter({
     <footer className="site-footer">
       <FloatingContact phone={settings?.phone} whatsapp={settings?.whatsapp} />
       <div className="container">
-        <div className="footer-top">
-          <div>
+        <div className="footer-columns">
+          <div className="footer-about">
             <Link href="/" className="footer-logo">
               Bright Communications
             </Link>
             <p className="footer-tagline">Good thinking. Bright ideas. Better connections.</p>
-          </div>
-          <Link href="/contact" className="btn-outline btn-outline--light magnetic-btn">
-            Tell Us What You Have In Mind
-          </Link>
-        </div>
-
-        <div className="footer-columns">
-          <div className="footer-about">
-            <p>
+            <p className="footer-about__desc">
               An integrated communications agency in Kochi, Kerala, helping
               brands find their voice and make their mark since 1996.
             </p>
+            <Link href="/contact" className="footer-cta">
+              Tell Us What You Have In Mind <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
           <div>
             <p className="footer-col-title">Explore</p>

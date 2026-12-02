@@ -26,7 +26,7 @@ export function isIndexableDeployment(): boolean {
 
 export const publicPages = {
   "/": { title: "Advertising, Branding & Digital Marketing Agency in Kochi", description: siteDescription },
-  "/about": { title: "About Us", description: "Meet Bright Communications, an integrated advertising and branding agency in Kochi, Kerala. Explore our creative team, values and legacy since 1996." },
+  "/about": { title: "About Us", description: "Meet Bright Communications, an integrated communications agency in Kochi, Kerala. Three decades of good ideas, curiosity, and meaningful work since 1996." },
   "/services": { title: "Advertising, Branding & Digital Services", description: "Explore brand strategy, creative advertising, integrated campaigns, digital marketing, web development and video production services in Kochi." },
   "/industries": { title: "Industries We Serve", description: "Creative communication for healthcare, FMCG, education, retail, automotive, hospitality and more. Explore the industries served by Bright Communications." },
   "/clients": { title: "Our Clients", description: "Discover the brands and businesses that partner with Bright Communications for advertising, branding, digital marketing and integrated campaigns." },

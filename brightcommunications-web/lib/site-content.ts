@@ -73,6 +73,40 @@ export const whyChooseBright = [
   },
 ] as const;
 
+export const brightWayItems = [
+  {
+    title: "We Listen Before We Speak",
+    desc: "We learn your business, your audience, and what success looks like to you before we say a word about ideas.",
+  },
+  {
+    title: "We Look Beyond The Obvious",
+    desc: "The first answer is rarely the best one. We try other angles until we find an idea with a point of view.",
+  },
+  {
+    title: "We Connect The Dots",
+    desc: "Strategy, creative, content, and execution work better together, so we keep the whole picture in view.",
+  },
+  {
+    title: "We Do It Together",
+    desc: "Good work comes from honest conversations and trust. Collaboration isn't a box we tick. It's how we work.",
+  },
+  {
+    title: "We Care What Happens Next",
+    desc: "A campaign doesn't end when it goes live. We watch the response and carry the lessons into the next one.",
+  },
+] as const;
+
+export const whoWeWorkWithCards = [
+  {
+    title: "For the ones starting.",
+    desc: "You have a business to build, a story to tell, and a place to claim. Let's make the first impression count.",
+  },
+  {
+    title: "For the ones ready for more.",
+    desc: "You've got history, momentum, and bigger ambitions. Let's find the next idea that takes you further.",
+  },
+] as const;
+
 export const processSteps = [
   {
     num: "01 / DISCOVER",

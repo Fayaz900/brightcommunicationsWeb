@@ -123,8 +123,7 @@ export default async function ContactPage() {
                     Agency Working Hours
                   </h3>
                   <p style={{ fontSize: "14px", color: "var(--gray-600)", lineHeight: 1.6 }}>
-                    Monday &ndash; Friday: 9:30 AM &ndash; 6:30 PM IST<br />
-                    Saturday: 9:30 AM &ndash; 2:00 PM IST (Creative &amp; Media Standup)
+                    Monday &ndash; Saturday: 9:30 AM &ndash; 6:00 PM &nbsp; IST<br />
                   </p>
                 </div>
               </div>
