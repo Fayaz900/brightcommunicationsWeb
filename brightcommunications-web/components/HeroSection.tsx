@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
+import { hasAppBooted } from "@/lib/intro-state";
 
 const HERO_INTRO_FLAG = "data-hero-intro-fired";
 
@@ -17,13 +18,72 @@ function revealHeroCopy(root: HTMLElement) {
   root.classList.remove("hero--pending");
   root.classList.add("hero--ready");
 
-  gsap.set(root.querySelectorAll(".hero__copy > *"), {
+  gsap.set(root.querySelectorAll(".hero__copy > *, .hero__video, .hero__scroll-hint"), {
     clearProps: "all",
   });
 }
 
+function startAmbientLoops(root: HTMLElement) {
+  gsap.to(".hero__decor--1", {
+    y: -14,
+    duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+  });
+
+  gsap.to(".hero__decor--2", {
+    y: 10,
+    x: 6,
+    duration: 2.4,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    delay: 0.3,
+  });
+
+  gsap.to(".hero__decor--3", {
+    x: -10,
+    duration: 3.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    delay: 0.15,
+  });
+
+  gsap.to(".hero__orb--1", {
+    y: -20,
+    x: 10,
+    duration: 5,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+  });
+
+  gsap.to(".hero__orb--2", {
+    y: 16,
+    x: -12,
+    duration: 4.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    delay: 0.5,
+  });
+
+  const track = root.querySelector(".hero__filmstrip-track");
+  if (track) {
+    gsap.to(track, {
+      xPercent: -50,
+      ease: "none",
+      duration: 24,
+      repeat: -1,
+    });
+  }
+}
+
 export function HeroSection() {
   const rootRef = useRef<HTMLElement>(null);
+  const introStartedRef = useRef(false);
   const introDoneRef = useRef(false);
 
   useLayoutEffect(() => {
@@ -37,12 +97,28 @@ export function HeroSection() {
 
     let ctx: gsap.Context | null = null;
 
+    // On client-side navigation back to Home, skip the loader intro replay and show hero immediately.
+    if (hasAppBooted()) {
+      introStartedRef.current = true;
+      introDoneRef.current = true;
+      revealHeroCopy(root);
+      ctx = gsap.context(() => {
+        startAmbientLoops(root);
+      }, root);
+      return () => {
+        ctx?.revert();
+      };
+    }
+
     const runHeroIntro = () => {
-      if (introDoneRef.current) {
-        revealHeroCopy(root);
+      if (introStartedRef.current) {
+        if (introDoneRef.current) {
+          revealHeroCopy(root);
+        }
         return;
       }
 
+      introStartedRef.current = true;
       markHeroIntroFired();
       root.classList.remove("hero--pending");
 
@@ -124,61 +200,7 @@ export function HeroSection() {
           tl.to(videoEl, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, "-=0.35");
         }
 
-        gsap.to(".hero__decor--1", {
-          y: -14,
-          duration: 3,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        gsap.to(".hero__decor--2", {
-          y: 10,
-          x: 6,
-          duration: 2.4,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 0.3,
-        });
-
-        gsap.to(".hero__decor--3", {
-          x: -10,
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 0.15,
-        });
-
-        gsap.to(".hero__orb--1", {
-          y: -20,
-          x: 10,
-          duration: 5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        gsap.to(".hero__orb--2", {
-          y: 16,
-          x: -12,
-          duration: 4.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 0.5,
-        });
-
-        const track = root.querySelector(".hero__filmstrip-track");
-        if (track) {
-          gsap.to(track, {
-            xPercent: -50,
-            ease: "none",
-            duration: 24,
-            repeat: -1,
-          });
-        }
+        startAmbientLoops(root);
       }, root);
     };
 
@@ -193,6 +215,7 @@ export function HeroSection() {
     return () => {
       window.removeEventListener("hero-intro-start", onIntro);
       if (!introDoneRef.current) {
+        introStartedRef.current = false;
         ctx?.revert();
       }
     };

@@ -6,11 +6,18 @@ import { useCallback, useEffect, useState } from "react";
 
 import logo from "@/app/assets/logo.png";
 
+import { markAppBooted } from "@/lib/intro-state";
 import { navItems } from "@/lib/site-content";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const closeMenu = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    if (window.location.pathname !== "/") {
+      markAppBooted();
+    }
+  }, []);
 
   useEffect(() => {
     if (!open) return;

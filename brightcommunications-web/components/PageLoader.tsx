@@ -1,24 +1,43 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
+import { hasAppBooted, markAppBooted } from "@/lib/intro-state";
+
+const emptySubscribe = () => () => {};
 
 export function PageLoader() {
+  const skippedOnBoot = useSyncExternalStore(
+    emptySubscribe,
+    hasAppBooted,
+    () => false
+  );
   const [done, setDone] = useState(false);
+  const loaderRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (skippedOnBoot) {
+      document.body.classList.remove("is-loading");
+      return;
+    }
+
     document.body.classList.add("is-loading");
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.body.classList.remove("is-loading");
       document.documentElement.setAttribute("data-hero-intro-fired", "true");
+      markAppBooted();
+      if (loaderRef.current) loaderRef.current.style.display = "none";
       window.dispatchEvent(new CustomEvent("hero-intro-start"));
-      setDone(true);
-      return;
+      const frame = requestAnimationFrame(() => setDone(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const tl = gsap.timeline({
-      onComplete: () => setDone(true),
+      onComplete: () => {
+        markAppBooted();
+        setDone(true);
+      },
     });
 
     tl.to(".loader__bar", {
@@ -29,6 +48,7 @@ export function PageLoader() {
       .add(() => {
         document.body.classList.remove("is-loading");
         document.documentElement.setAttribute("data-hero-intro-fired", "true");
+        markAppBooted();
         window.dispatchEvent(new CustomEvent("hero-intro-start"));
       })
       .to(
@@ -53,12 +73,12 @@ export function PageLoader() {
       tl.kill();
       document.body.classList.remove("is-loading");
     };
-  }, []);
+  }, [skippedOnBoot]);
 
-  if (done) return null;
+  if (skippedOnBoot || done) return null;
 
   return (
-    <div className="loader" aria-hidden="true">
+    <div className="loader" ref={loaderRef} aria-hidden="true">
       <div className="loader__panel">
         <div className="loader__logo">BrightCommunications</div>
         <div className="loader__bar-wrap">
